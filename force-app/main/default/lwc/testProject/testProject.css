@@ -1,0 +1,46 @@
+/* .container{
+    background-color: white;
+    } */
+.topHeaderTitle {
+    text-align: center;
+    font-size: large;
+    font-weight: 400;
+    margin-top: 20px;
+}
+
+.header {
+    display: flex;
+    /* flex-direction: column; */
+    justify-content: space-between;
+}
+
+
+.timeBtn {
+    display: flex;
+    gap: 30px;
+}
+
+.toggelBtn , .timeBtn {
+    padding: 20px 30px;
+    margin-top: 20px;
+}
+
+.headerTitle {
+    font-size: large;
+    font-weight: 500;
+    padding-left: 30px;
+
+}
+
+.productDetail {
+    display: flex;
+    justify-content: space-around;
+    font-size:medium;
+    font-weight: 250;
+}
+
+.headerBtn {
+    display: flex;
+    justify-content: end;
+
+}

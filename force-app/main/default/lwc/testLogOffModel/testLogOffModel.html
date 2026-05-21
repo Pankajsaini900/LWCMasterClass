@@ -1,0 +1,29 @@
+<template>
+    <lightning-button label="showModel" variant="Brand" onclick={handleClick}></lightning-button>
+    <template lwc:if={showEmployeeLogOffModal}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+            class="slds-modal slds-fade-in-open slds-modal_small">
+            <div class="slds-modal__container">
+                <lightning-icon icon-name="utility:close" onclick={handleCloseModal}
+                    class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse custom-icon-background">
+                </lightning-icon>
+
+                <div class="slds-modal__header">
+                    <h1 id="modal-heading-02" class="slds-modal__title slds-hyphenate" tabindex="-1">Log-Off
+                        Confirmation </h1>
+                </div>
+
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+                    <p style="display: flex; align-items: center; justify-content: center; ">Are you Sure log-Off</p>
+                </div>
+                <div class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" aria-label="Cancel and close"
+                        onclick={handleCloseModal}>Cancel</button>
+                    <button class="slds-button slds-button_brand slds-button"
+                        onclick={handleEmployeeLogOff}>LogOff</button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+</template>

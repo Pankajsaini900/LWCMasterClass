@@ -1,0 +1,66 @@
+<template>
+    <lightning-card title="Account Related Data">
+        <div class="slds-is-relative slds-p-horizontal_small">
+            
+            <c-generic-spinner 
+                show-spinner={isLoading} 
+                spinner-text="Data refresh ho raha hai..." 
+                spinner-size="medium"
+                spinner-variant="brand">
+            </c-generic-spinner>
+
+            <div class="SearchDiv">
+                <div class="slds-p-around_medium">
+                    <lightning-input type="text" label="Enter Account Name" value={objectName} onchange={handleOnChange}>
+                    </lightning-input>
+                </div>
+
+                <div class="slds-p-around_medium slds-align_absolute-center">
+                    <lightning-button variant="brand" label="Search" onclick={handleSearch}>
+                    </lightning-button>
+                </div>
+
+                <template if:true={accountNameList.length}>
+                    <ul class="slds-listbox slds-listbox_vertical slds-dropdown slds-dropdown_fluid">
+                        <template for:each={accountNameList} for:item="acc">
+                            <li key={acc.Id} class="slds-listbox__item" onclick={handleAccountSelect} data-name={acc.Name}>
+                                <div class="slds-media slds-listbox__option slds-listbox__option_plain">
+                                    <span class="slds-media__body">
+                                        <span class="slds-truncate">{acc.Name}</span>
+                                    </span>
+                                </div>
+                            </li> 
+                        </template>
+                    </ul>
+                </template>
+            </div>
+
+            <template if:true={recordData.relatedOpportunity.length}>
+                <lightning-card title="Related Opportunities" class="slds-m-around_medium slds-p-around_medium">
+                    <lightning-datatable key-field="Id" data={recordData.relatedOpportunity} columns={opportunityColumns}>
+                    </lightning-datatable>
+                </lightning-card>
+            </template>
+
+            <template if:true={recordData.relatedContact.length}>
+                <lightning-card title="Related Contacts" class="slds-m-around_medium slds-p-around_medium">
+                    <lightning-datatable key-field="Id" data={recordData.relatedContact} columns={contactColumns}>
+                    </lightning-datatable>
+                </lightning-card>
+            </template>
+
+            <template if:true={recordData.relatedCase.length}>
+                <lightning-card title="Related Cases" class="slds-m-around_medium">
+                    <lightning-datatable key-field="Id" data={recordData.relatedCase} columns={caseColumns}>
+                    </lightning-datatable>
+                </lightning-card>
+            </template>
+
+            <template if:true={noDataFound}>
+                <div class="slds-align_absolute-center slds-text-color_error slds-m-around_medium">
+                    No Records Found
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

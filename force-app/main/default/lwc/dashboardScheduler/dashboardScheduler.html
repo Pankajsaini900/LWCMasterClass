@@ -1,0 +1,77 @@
+<template>
+    <lightning-card>
+
+        <!-- Header with Icon + Title -->
+        <div class="slds-p-horizontal_medium slds-p-vertical_small">
+            <div class="slds-media slds-media_align-start">
+                <div class="slds-media__figure">
+                    <lightning-icon icon-name="standard:dashboard" size="large">
+                    </lightning-icon>
+                </div>
+                <div class="slds-media__body">
+                    <h1 class="slds-text-heading_large">
+                        Dashboard Scheduler
+                    </h1>
+                    <p class="slds-text-body_small slds-text-color_weak">
+                        Manage and automate dashboard refresh schedules.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Selection UI -->
+        <div class="slds-p-horizontal_medium slds-p-vertical_small">
+            <div class="slds-grid slds-gutters slds-grid_vertical-align-center">
+
+                <!-- Dashboard Name -->
+                <div class="slds-col slds-size_3-of-12">
+                    <lightning-combobox label="Dashboard Name" placeholder="Select Dashboard" options={dashboardOptions}
+                        data-target="dashboardId" onchange={handleOnChange}>
+                    </lightning-combobox>
+
+                    <div class="slds-form-element__label">
+                        <template lwc:if={getFolderName}>
+                            <p>Folder Name : {getFolderName}</p>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Target Option -->
+                <div class="slds-col slds-size_3-of-12" style="padding-bottom: 22px;">
+                    <lightning-combobox label="Target Option" placeholder="Select Target Option" options={targetOptions}
+                        data-target="targetOption" onchange={handleOnChange}>
+                    </lightning-combobox>
+                </div>
+
+                <template lwc:if={isConnectedAppSelected}>
+                    <div class="slds-col slds-size_3-of-12" style="padding-bottom: 22px;">
+                        <lightning-combobox label="Connected App" placeholder="Select Connected App"
+                            data-target="connectedAppId" options={connectedAppOptions} onchange={handleOnChange}>
+                        </lightning-combobox>
+                    </div>
+                </template>
+
+                <template lwc:if={isExternalClientApplicationSelected}>
+                    <div class="slds-col slds-size_3-of-12" style="padding-bottom: 22px;">
+                        <lightning-combobox label="External Client Application"
+                            placeholder="Select External Client Application" data-target="externalClientApplicationId"
+                            options={externalClientApplicationOptions} onchange={handleOnChange}>
+                        </lightning-combobox>
+                    </div>
+                </template>
+
+                <!-- FLEX SPACER -->
+                <div class="slds-col slds-grow"></div>
+
+                <!-- Action Button -->
+                <div class="slds-col slds-no-flex slds-m-top_large" style="padding-bottom: 22px;">
+                    <lightning-button variant="brand" label="Schedule Dashboard" icon-name="utility:event"
+                        onclick={handleScheduleDashboard} disabled={isScheduleDisabled}>
+                    </lightning-button>
+                </div>
+            </div>
+        </div>
+        <c-dashboard-schedule-modal selected-dashboard={selectedDashboard}
+            onscheduledsuccess={handleScheduledSuccess}></c-dashboard-schedule-modal>
+    </lightning-card>
+</template>

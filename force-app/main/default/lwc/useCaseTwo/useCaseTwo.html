@@ -1,0 +1,24 @@
+<template>
+    <lightning-card title="Error validation">
+        <div class="slds-p-around_medium">
+
+            <lightning-input type="text" label="Name" name="name" value={name} onchange={handleChange}>
+            </lightning-input>
+
+            <lightning-input type="email" label="Email" name="email" value={email} onchange={handleChange}>
+            </lightning-input>
+
+            <lightning-input type="tel" label="Phone" name="phone" value={phone} onchange={handleChange}>
+            </lightning-input>
+
+            <lightning-input type="number" label="Age" name="age" value={age} onchange={handleChange}>
+            </lightning-input>
+
+            <button class="slds-button slds-button_brand slds-align_absolute-center slds-m-top_large"
+                onclick={handleSubmit}>
+                Submit
+            </button>
+
+        </div>
+    </lightning-card>
+</template>

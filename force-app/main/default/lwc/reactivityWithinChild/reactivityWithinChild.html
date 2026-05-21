@@ -1,0 +1,20 @@
+<template>
+    <lightning-card >
+        <p class="slds-p-around_small">{userAddress} </p><br>
+
+        <template for:each={mypersonalDetails} for:item="detail">
+            <div class="slds-p-around_small" key={detail.index}>
+                Personal details for <strong>{detail.name} </strong> <br>
+                GUID from parent : {detail.guid} <br>
+                Gender : {detail.gender} <br>
+                Your current Balance is : {detail.balance} <br>
+            </div>
+
+            <template for:each={detail.friends} for:item="friend">
+                <div class="slds-p-around_small" key={friend.id}>
+                    {friend.id} - {friend.name} <br>
+                </div>
+            </template> 
+        </template>
+    </lightning-card>
+</template>

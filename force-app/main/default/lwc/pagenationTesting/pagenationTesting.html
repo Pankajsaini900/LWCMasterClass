@@ -1,0 +1,30 @@
+<template>
+    <div class="container">
+        <lightning-layout horizontal-align="end">
+            <lightning-layout-item>
+                <div class="custom-box slds-p-around_medium">
+                    <lightning-button variant="brand" label="First Page" title="First Page" onclick={firstPage}
+                        class="slds-m-left_x-small"></lightning-button>
+
+                    <lightning-button variant="brand" label="Next Page" title="Next Page" onclick={nextPage}
+                        class="slds-m-left_x-small"></lightning-button>
+
+                    <lightning-button variant="brand" label="Previous Page" title="Previous Page" onclick={prevPage}
+                        class="slds-m-left_x-small"></lightning-button>
+
+                    <lightning-button variant="brand" label="Last Page" title="Last Page" onclick={lastPage}
+                        class="slds-m-left_x-small"></lightning-button>
+                </div>
+            </lightning-layout-item>
+        </lightning-layout>
+
+        <lightning-layout>
+            <lightning-layout-item>
+                <div class="custom-box slds-box slds-p-around_medium slds-text-align_center">
+                    <lightning-datatable data={displayedRecords} columns={columns} key-field="id">
+                    </lightning-datatable>
+                </div>
+            </lightning-layout-item>
+        </lightning-layout>
+    </div>
+</template>

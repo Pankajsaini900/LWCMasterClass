@@ -1,0 +1,20 @@
+<template>
+    <div class="info-wrapper">
+        <span>{typeAttributes.name}</span>
+
+        <lightning-button-icon
+            icon-name="utility:info"
+            variant="bare"
+            size="small"
+            onclick={handleClick}>
+        </lightning-button-icon>
+
+        <template if:true={show}>
+            <div class="popover">
+                <div>📞 9999999999</div>
+                <div>📱 8888888888</div>
+                <div>✉️ rahul@test.com</div>
+            </div>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,19 @@
+.info-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.popover {
+    position: absolute;
+    top: 120%;
+    left: 0;
+    background: #16325c;
+    color: white;
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    z-index: 1000;
+    min-width: 180px;
+}

@@ -1,0 +1,23 @@
+.customBoxInput {
+    /* remove border */
+    --slds-c-input-color-border: transparent;
+
+    /* background color */
+    --slds-c-input-color-background: #00333a;
+
+    /* text color */
+    --slds-c-input-color-text: #000000;
+
+    /* box shape (height/width) */
+    --slds-c-input-sizing-height: 150vh;
+    width: 100%; /* Or set custom: 300px, 400px etc. */
+
+    /* optional padding inside */
+    --slds-c-input-spacing-inline-start: 1rem;
+    --slds-c-input-spacing-inline-end: 1rem;
+    --slds-c-input-spacing-block-start: 1rem;
+    --slds-c-input-spacing-block-end: 1rem;
+
+    /* rounded look (optional) */
+    --slds-c-input-radius-border: 5vh;
+}

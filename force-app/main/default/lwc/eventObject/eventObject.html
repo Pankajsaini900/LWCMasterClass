@@ -1,0 +1,45 @@
+<template>
+    <lightning-card title="Event Object Full Demo" class="slds-p-around_medium">
+
+        <!-- Example 1: Input value tracking -->
+        <lightning-input 
+            type="text" 
+            label="Enter Name" 
+            name="userName"
+            onchange={handleInputChange}>
+        </lightning-input>
+
+        <!-- Example 2: Multiple field tracking -->
+        <lightning-input 
+            type="email" 
+            label="Email" 
+            name="userEmail" 
+            onchange={handleInputChange}>
+        </lightning-input>
+
+        <!-- Example 3: Button click with label and type -->
+        <lightning-button 
+            label="Submit" 
+            variant="brand" 
+            class="slds-m-top_medium"
+            onclick={handleButtonClick}>
+        </lightning-button>
+
+        <!-- Example 4: Custom HTML element click for currentTarget vs target -->
+        <div onclick={handleDivClick} class="slds-m-top_large slds-box slds-theme_default">
+            <p><strong>Custom Button Area (DIV)</strong></p>
+            <button data-id="btn1" class="slds-button slds-button_neutral">Button A</button>
+            <button data-id="btn2" class="slds-button slds-button_destructive slds-m-left_small">Button B</button>
+        </div>
+
+        <!-- Displaying Results -->
+        <div class="slds-m-top_large">
+            <p><strong>Last Input:</strong> {inputField}</p>
+            <p><strong>Last Value:</strong> {inputValue}</p>
+            <p><strong>Last Button:</strong> {buttonLabel}</p>
+            <p><strong>Clicked Button ID:</strong> {clickedButtonId}</p>
+            <p><strong>Event Type:</strong> {eventType}</p>
+            <p><strong>Event Current Target:</strong> {currentTargetTag}</p>
+        </div>
+    </lightning-card>
+</template>

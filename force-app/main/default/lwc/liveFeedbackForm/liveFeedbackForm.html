@@ -1,0 +1,32 @@
+<template>
+    <div class="mainDiv" style="height: 100vh;">
+        <div class="heading"> LIVE FORM INFORMATION</div>
+        <div class="container">
+            <div class="userInputDiv">
+                <lightning-input type="text" name="firstName" label="First Name"
+                    onchange={handleChange}></lightning-input>
+                <lightning-input type="text" name="lastName" label="Last Name"
+                    onchange={handleChange}></lightning-input>
+                <lightning-input type="email" name="email" label="Email" onchange={handleChange}></lightning-input>
+                <lightning-input type="tel" name="phone" label="Phone" onchange={handleChange}></lightning-input>
+
+                <lightning-select name="pies" label="Select your pies" value={inputpies} options={options}
+                    onchange={handleChange} multiple size="3">
+                </lightning-select>
+
+                <lightning-radio-group name="gender" label="Gender" options={radioButton} value={inputGender}
+                    type="radio" onchange={handleChange}>
+                </lightning-radio-group>
+            </div>
+
+            <div class="liveSummeryDiv">
+                <p>Name: {inputFirstName} {inputLastName}</p>
+                <p>Email: {inputemail}</p>
+                <p>Phone: {inputPhone}</p>
+                <p>Pies: {inputpies}</p>
+                <p>Gender: {inputGender}</p>
+            </div>
+        </div>
+    </div>
+
+</template>

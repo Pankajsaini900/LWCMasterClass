@@ -1,0 +1,51 @@
+<template>
+    <lightning-card class="slds-card" title="Conditional Rendering">
+        <lightning-button class="slds-p-around_small" label="Toggle" onclick={toggleVisibility}></lightning-button>
+
+        <template if:true={showMessage}>
+            <p class="slds-p-around_small">Hello! This is visible now 👋</p>
+        </template>
+
+        <template if:false={showMessage}>
+            <p class="slds-p-around_small">Message is hidden 😴</p>
+        </template>
+    </lightning-card>
+
+    <lightning-card class="slds-card" title="Welcome Banner (Checkbox)">
+        <lightning-input 
+            class="slds-p-around_small" 
+            type="checkbox" 
+            label="Want to show welcome Banner" 
+            name="input1" 
+            onchange={handleshowWelcomeBanner}>
+        </lightning-input>
+
+        <template lwc:if={showWelcomeBanner}>
+            <p class="slds-p-around_small">🎉 Tadaaaaaaaa! Welcome banner 😄</p>
+        </template>
+    </lightning-card>
+
+
+    <lightning-card class="slds-card" title="Discount template">
+        <lightning-input class="slds-p-around_small" type="number" label="Enter Amount" onchange={handleDiscountTemplate}></lightning-input>
+        <template lwc:if={showDiscount}>
+            <pre>
+                🎉🎉🎉🎉   yheeeeeeee  🎉🎉🎉🎉 
+                <br>
+                <strong> <i> You got discount of 10% </i></strong>
+            </pre>
+        </template>
+    </lightning-card>
+
+    <lightning-card class="slds-card" title="Enter your age to check if you are eligible">
+        <lightning-input class="slds-p-around_small" type="number" label="Enter your age" onchange={handleEligibleForVote}></lightning-input>
+    
+        <template if:true={eligible}>
+            <p class="slds-p-around_small">Yes! You are eligible 🫡.</p>
+        </template>
+        <template if:false={eligible}>
+            <p class="slds-p-around_small">Ohhh! Sorry, you are <strong>not</strong> eligible 😔.</p>
+        </template>
+    </lightning-card>
+
+</template>

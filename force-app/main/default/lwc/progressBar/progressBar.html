@@ -1,0 +1,64 @@
+<template>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h2 class="title">Timesheet</h2>
+      <span class="date">{dateDisplay}</span>
+    </div>
+
+    <!-- Punch Status -->
+    <div class="punch-section">
+      <p class="punch-label">Punch in at</p>
+      <p class="punch-time">{punchInTime}</p>
+    </div>
+
+    <!-- Circular Progress -->
+    <div class="progress-container">
+      <svg class="progress-ring" width="200" height="200" viewBox="0 0 200 200">
+        <!-- Background circle (grey) -->
+        <circle
+          cx="100"
+          cy="100"
+          r="85"
+          fill="none"
+          stroke="#E8E8E8"
+          stroke-width="10"
+        />
+        <!-- Progress circle (blue) -->
+        <circle
+          class="progress-circle"
+          cx="100"
+          cy="100"
+          r="85"
+          fill="none"
+          stroke="#00BCD4"
+          stroke-width="10"
+          stroke-linecap="round"
+          style={progressStyle}
+        />
+      </svg>
+      <!-- Center text -->
+      <div class="progress-text">
+        <span class="hours">{hoursWorked}</span>
+        <span class="unit">hrs</span>
+      </div>
+    </div>
+
+    <!-- Punch Out Button -->
+    <button class="punch-btn" onclick={handlePunchOut}>
+      Punch Out
+    </button>
+
+    <!-- Break & Overtime Stats -->
+    <div class="stats-section">
+      <div class="stat-item">
+        <span class="stat-label">BREAK</span>
+        <span class="stat-value">{breakTime}</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Overtime</span>
+        <span class="stat-value">{overtimeHours}</span>
+      </div>
+    </div>
+  </div>
+</template>

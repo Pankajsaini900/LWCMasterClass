@@ -1,0 +1,14 @@
+<template>
+    <div class="Container" style="height: 100vh;">
+        <div class="heading">
+            <h1>Live Character Counter</h1>
+        </div>
+        <div class="inputDiv">
+            <p>Enter Character To count...</p>
+            <lightning-input type="text" name="input1" class="userInput"></lightning-input>
+            <p style={charStyle} class="errorMessageClass">{charCount}</p>
+            <lightning-button variant="brand" label="Submit" title="Primary action" onclick={handleClick}
+                class="slds-m-left_x-small"></lightning-button>
+        </div>
+    </div>
+</template>

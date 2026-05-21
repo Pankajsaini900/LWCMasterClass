@@ -1,0 +1,37 @@
+<template>
+    <lightning-card title="Custom case creator form" class="slds-m-around_Medium slds-p-around_medium">
+        
+        <lightning-input class="slds-m-around_medium" type="text"
+            value={subject}
+            label="Enter subject"
+            placeholder="type your subject here..." 
+            required
+            onchange={populateSubject}></lightning-input>
+
+        <lightning-combobox class="slds-m-around_medium" name="status"
+            label="Priority" 
+            value={priority}
+            placeholder="Select Priority" 
+            options={options}
+            onchange={populatePriority}></lightning-combobox>
+
+        <lightning-textarea class="slds-m-around_medium" name="description"
+            value={description}
+            label="Enter the issue you are facing"
+            onchange={populateDescription}></lightning-textarea>
+
+        <div class="btns">
+            <lightning-button variant="brand" 
+                label="Create case" 
+                icon-name="utility:case" 
+                icon-position="right"
+                class="slds-m-left_x-small"
+                onclick={createCase}></lightning-button>
+
+            <lightning-button variant="destructive" label="Clear input" 
+                onclick={handleClear} 
+                icon-name="utility:clear" icon-position="right"
+                class="slds-m-left_x-small"></lightning-button>
+        </div>
+    </lightning-card>
+</template>

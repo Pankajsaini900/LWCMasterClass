@@ -1,0 +1,12 @@
+<template>
+    <lightning-card>
+        <template lwc:if={isValueCome}>
+            <template for:each={valuefromchild} for:item="formData">
+                <p key={formData.fullName}>
+                    Full Name :- {formData.fullName} - Email :- {formData.email}
+                </p>
+            </template>
+        </template>
+        <c-form-submit-child onsendformdata={handelReceivingData}></c-form-submit-child>
+    </lightning-card>
+</template>

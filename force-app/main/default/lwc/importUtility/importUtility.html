@@ -1,0 +1,21 @@
+<template>
+    <lightning-card title="import utility.....">
+        <p class="slds-p-around_small">
+            the current user id is :- <strong> {userid}</strong><br>
+            User Device info: - <strong>{deviceInfo}</strong><br>
+
+            userPermission::--- {hasPermissionEnable}
+
+            import utility.... <br>
+            <img class="potatoImg" src={src} alt="">
+            <template lwc:if={showInProd}>
+                you are in PROD bro..............
+            </template>
+            <template lwc:else>
+                you are in DEV.............
+            </template>
+        </p>
+        this is rectangle with round border : <img src={svgVactor} alt="">
+
+    </lightning-card>   
+</template>

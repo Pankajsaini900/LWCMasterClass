@@ -1,0 +1,26 @@
+<template>
+    <lightning-card>
+        <p class="slds-p-around_small"> Did i found any product? {productFound}</p>
+        <!-- <template lwc:if={hasProduct}>
+            <template for:each={productList} for:item="product">
+                <div key={product.id} class="slds-p-around_small">
+                    <c-child-component product-id={product.id} product-name={product.name}></c-child-component>
+                    <c-grand-child-component product-rating={product.Rating}></c-grand-child-component>
+                </div>
+            </template>
+        </template> -->
+
+        <!-- <template if:true={productFound}>
+            <ol class="slds-p-around_small">  
+                <li>Laptop</li>
+                <li>Smartphone</li>
+                <li>Headphones</li>
+            </ol>
+        </template> -->
+        <!-- <c-child-component></c-child-component> -->
+
+        <template lwc:if={parentCall}>
+            <p class="slds-p-left_small">this child component is call by parent component after click.............</p>
+        </template>
+    </lightning-card>
+</template>

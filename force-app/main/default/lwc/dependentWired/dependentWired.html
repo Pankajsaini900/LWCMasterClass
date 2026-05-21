@@ -1,0 +1,22 @@
+<template>
+    <lightning-card title="Dependent Wired Methods">
+        <template lwc:if={showModel}>
+            <lightning-modal-header label="My Modal Heading"></lightning-modal-header>
+            <lightning-modal-body> {recordId} </lightning-modal-body>
+            <lightning-modal-footer>
+                <lightning-button label="OK" onclick={handleOkay}></lightning-button>
+            </lightning-modal-footer>
+        </template>
+        <template lwc:else>
+            <lightning-card>
+                <div class="slds-p-around_small">
+                    <div class="container mt-4">
+                        <h1 class="text-primary">Hello Bootstrap in LWC</h1>
+                        <button class="btn btn-success">Click Me</button>
+                    </div>
+                </div>
+                <div><lightning-button label="OK" onclick={handleOkay}></lightning-button></div>
+            </lightning-card>
+        </template>
+    </lightning-card>
+</template>

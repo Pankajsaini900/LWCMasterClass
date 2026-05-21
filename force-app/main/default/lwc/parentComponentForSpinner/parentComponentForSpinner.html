@@ -1,0 +1,11 @@
+<template>
+    <lightning-card title="My Data Component" icon-name="custom:custom14">
+        <div class="slds-p-around_medium slds-is-relative">
+            <c-generic-spinner show-spinner={isLoading} spinner-text="Data refresh ho raha hai..." spinner-size="medium"
+                spinner-variant="brand">
+            </c-generic-spinner>
+            <p>Spinner will be here...</p>
+            <lightning-button label="Refresh Data" onclick={handleRefresh}></lightning-button>
+        </div>
+    </lightning-card>
+</template>

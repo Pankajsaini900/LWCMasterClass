@@ -1,0 +1,46 @@
+<template>
+    <!-- <lightning-card title="">
+        <div class="heading">Live form.......</div>
+
+        <div class="slds-m-top_medium slds-m-bottom_x-large">
+            <div class="slds-p-around_medium lgc-bg">
+                <lightning-input type="text" label="Full Name" name="fullName"></lightning-input>
+            </div>
+
+            <div class="slds-p-around_medium lgc-bg">
+                <lightning-input type="text" label="Message" name="message"></lightning-input>
+            </div>
+
+            <div class="slds-p-around_medium lgc-bg">
+                <lightning-input type="email" label="Email" name="email"></lightning-input>
+            </div>
+
+            <lightning-button variant="brand" label="Submit" title="Primary action" onclick={handleClick}
+                class="slds-m-left_x-small"></lightning-button>
+        </div>
+
+        <div class="slds-p-around_medium">
+            <h2 class="slds-text-heading_medium">Live Preview</h2>
+            <p><strong>Name:</strong> {formData.fullName}</p>
+            <p><strong>Email:</strong> {formData.email}</p>
+            <p><strong>Message:</strong> {formData.message}</p>
+        </div>
+        <HR></HR>
+        <div class="slds-p-around_medium">
+            <div class="emojiBox">
+                <p>{lableEmoji}</p>
+            </div>
+            <lightning-slider label={lableEmoji} min="0" max="10" value={val} onchange={handelLable}></lightning-slider>
+
+        </div> 
+    </lightning-card>-->
+    <lightning-card title="live char tracker">
+        <lightning-input type="text" label="Enter Name" name="userName" onchange={handleInputChange}>
+        </lightning-input>
+    </lightning-card>
+    <lightning-card title="live preview">
+        <div class="slds-m-top_large">
+            <p><strong>Last Value:</strong> {inputValue}</p>
+        </div>
+    </lightning-card>
+</template>

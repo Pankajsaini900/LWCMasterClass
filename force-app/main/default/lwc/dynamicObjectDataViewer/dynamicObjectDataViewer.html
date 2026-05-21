@@ -1,0 +1,43 @@
+<template>
+    <lightning-card class="slds-card " title="Dynamic Object Data Viewer">
+        <div class="slds-p-around_medium lgc-bg">
+            <lightning-input type="text" label="Enter Object ApiName" placeholder="Correct Object API Name"
+                required></lightning-input>
+        </div>
+        <lightning-button class="slds-p-around_medium" type="submit" label="Next"
+            onclick={handleNextBtn}></lightning-button>
+        <template lwc:if={showFieldsToSelect}>
+            <lightning-card title="Select Fields">
+                <div class="selectFields slds-p-around_medium">
+                    <p class="slds-p-around_medium">Select fields to get data</p>
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col slds-size_2-of-3">
+                            <lightning-input class="slds-m-around_small" type="text"
+                                label="Enter Fields Name and Press Enter" onkeypress={handleOnClickEnter}>
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3">
+                            <lightning-input class="slds-m-around_small" type="number" label="Record Limit"
+                                placeholder="Number of records" onchange={handleLimitChange}>
+                            </lightning-input>
+                        </div>
+                    </div>
+                    <template for:each={selectedFields} for:item="field">
+                        <lightning-pill class="slds-m-around_small" key={field} label={field} name={field}
+                            onremove={handleRemove}>
+                        </lightning-pill>
+                    </template>
+                    <lightning-button class="slds-m-top_medium" type="submit" label="Get Data"
+                        onclick={handleFieldsNextBtn}>
+                    </lightning-button>
+                </div>
+            </lightning-card>
+        </template>
+
+        <template lwc:if={data}>
+            <template for:each={data} for:item="resultData">
+                <p key={resultData.id}>{}</p>
+            </template>
+        </template>
+    </lightning-card>
+</template>

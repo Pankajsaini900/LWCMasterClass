@@ -1,0 +1,47 @@
+<!-- <template>
+    <lightning-card title="Dynamic Record Creator">
+        <div class="slds-m-around_medium">
+            <div class="slds-p-around_medium lgc-bg">
+                <lightning-input type="text" label="Enter some text" onchange={handleSearchObject}></lightning-input>
+            </div>
+            <lightning-combobox name="progress" label="Status" value={value} placeholder="Select Progress"
+                options={objectOptions} onchange={handleChange}></lightning-combobox>
+
+           <p>Selected value is: {selectedObject}</p>
+        </div>
+
+        <template if:true={ifTrue}>
+            <div class="slds-m-around_medium">
+                <lightning-record-form object-api-name={selectedObject} layout-type="Full" mode="edit" columns="2">
+                </lightning-record-form>
+            </div>
+        </template>
+    </lightning-card>
+</template> -->
+
+<template>
+    <lightning-card title="Dynamic Record Creator">
+        <div class="slds-m-around_medium">
+            <!-- Search Bar -->
+            <lightning-input 
+                type="text" 
+                label="Search Object" 
+                placeholder="Type object name..." 
+                value={searchTerm}
+                onchange={handleSearch}>
+            </lightning-input>
+
+            <!-- Picklist (Filtered Options) -->
+            <template if:true={filteredOptions}>
+                <lightning-combobox
+                    name="objects"
+                    label="Select Object"
+                    value={selectedObject}
+                    placeholder="Choose an object"
+                    options={filteredOptions}
+                    onchange={handleSelect}>
+                </lightning-combobox>
+            </template>
+        </div>
+    </lightning-card>
+</template>

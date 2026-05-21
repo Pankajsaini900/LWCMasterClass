@@ -1,0 +1,65 @@
+<template>
+    <lightning-card title="E-Commerce Products">
+        <div class="slds-p-around_medium">
+            <lightning-layout multiple-rows>
+                <template for:each={products} for:item="product">
+                    <lightning-layout-item
+                        key={product.id}
+                        size="12"
+                        small-device-size="6"
+                        medium-device-size="4"
+                        large-device-size="3"
+                        class="slds-p-around_small"
+                    >
+                        <lightning-card>
+                            <div class="slds-p-around_small slds-text-align_center">
+                                <img
+                                    src={product.img}
+                                    alt={product.title}
+                                    style="width:100%; height:180px; object-fit:cover;"
+                                />
+
+                                <h2 class="slds-text-heading_small slds-m-top_small">
+                                    {product.title}
+                                </h2>
+
+                                <p class="slds-text-body_small slds-text-color_weak">
+                                    {product.category}
+                                </p>
+
+                                <p class="slds-m-top_x-small">
+                                    ⭐ {product.rating}
+                                </p>
+
+                                <p class="slds-m-top_x-small">
+                                    <span class="slds-text-color_error slds-text-title_bold">
+                                        ₹{product.discountPrice}
+                                    </span>
+                                    <span class="slds-text-color_weak slds-m-left_small" style="text-decoration: line-through;">
+                                        ₹{product.price}
+                                    </span>
+                                </p>
+
+                                <p class="slds-m-top_x-small">
+                                    <template if:true={product.stock}>
+                                        <span class="slds-text-color_success">In Stock</span>
+                                    </template>
+                                    <template if:false={product.stock}>
+                                        <span class="slds-text-color_error">Out of Stock</span>
+                                    </template>
+                                </p>
+
+                                <lightning-button
+                                    label="Add to Cart"
+                                    variant="brand"
+                                    class="slds-m-top_small"
+                                    disabled={product.isOutOfStock}
+                                ></lightning-button>
+                            </div>
+                        </lightning-card>
+                    </lightning-layout-item>
+                </template>
+            </lightning-layout>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,49 @@
+<template>
+    <lightning-card title="Drag And Drop" icon-name="utility:move">
+        <div class="slds-align_absolute-center container">
+            
+            <!-- LEFT BOX -->
+            <div 
+                class="leftBox"
+                ondrop={handleDrop}
+                ondragover={handleDragOver}
+                data-box="left"
+            >
+                <template for:each={leftTiles} for:item="tile">
+                    <div 
+                        key={tile.id} 
+                        class="tile" 
+                        draggable="true"
+                        ondragstart={handleDragStart}
+                        title="Drag me"
+                        data-id={tile.id}
+                    >
+                        {tile.text}
+                    </div>
+                </template>
+            </div>
+
+            <!-- RIGHT BOX -->
+            <div 
+                class="rightBox"
+                ondrop={handleDrop}
+                ondragover={handleDragOver}
+                data-box="right"
+            >
+                <template for:each={rightTiles} for:item="tile">
+                    <div 
+                        key={tile.id} 
+                        class="tile" 
+                        draggable="true"
+                        ondragstart={handleDragStart}
+                        title="Drag me"
+                        data-id={tile.id}
+                    >
+                        {tile.text}
+                    </div>
+                </template>
+            </div>
+
+        </div>
+    </lightning-card>
+</template>

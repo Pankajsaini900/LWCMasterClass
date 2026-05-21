@@ -1,0 +1,23 @@
+<template>
+    <lightning-card title="Styled Account List with Icons">
+        <template if:true={accountList}>
+            <template for:each={accountList} for:item="accList">
+                <div key={accList.Id} class={accList.cssClass}>
+                    <div class="account-card">
+                        <lightning-icon icon-name={accList.iconName} size="small" alternative-text="Industry Icon" class="icon"></lightning-icon>
+                        <div class="details">
+                            <p class="title"><strong>{accList.Name}</strong></p>
+                            <p>{accList.NumberOfEmployees} Employees</p>
+                            <p>Industry: {accList.Industry}</p>
+                            <p class="desc">{accList.Description}</p>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </template>
+
+        <template if:true={errorMessage}>
+            <p class="error">Something went wrong: {errorMessage}</p>
+        </template>
+    </lightning-card>
+</template>

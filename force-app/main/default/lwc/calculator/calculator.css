@@ -1,0 +1,17 @@
+.mainDiv {
+    height: 100vh;
+    background-color: #555b6e;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.table {
+    border: 2px solid black;
+    width: 50vh;
+    height: 100vh;
+    max-height: 500px;
+    background-color: #89b0ae;
+
+}

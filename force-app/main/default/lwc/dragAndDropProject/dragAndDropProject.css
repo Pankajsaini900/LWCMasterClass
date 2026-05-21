@@ -1,0 +1,43 @@
+.container {
+    border-radius: 5px;
+    width: 80%; 
+    height: 400px;
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.leftBox,
+.rightBox {
+    border: 1px solid black;
+    border-radius: 5px;
+    padding: 5px;
+    width: 45%;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    background-color: #f8f8f8;
+    transition: background-color 0.2s;
+}
+
+.leftBox.dragover,
+.rightBox.dragover {
+    background-color: #e0f7fa; 
+}
+
+.tile {
+    border: 1px dotted gray;
+    border-radius: 5px;
+    padding: 5px;
+    margin: 5px;
+    cursor: grab;
+    user-select: none;
+}
+
+.tile:active {
+    cursor: grabbing;
+}

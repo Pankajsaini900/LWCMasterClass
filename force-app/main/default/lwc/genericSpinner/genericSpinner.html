@@ -1,0 +1,14 @@
+<template>
+    <template if:true={showSpinner}>
+        <div class="spinner-overlay">
+            <div class="spinner-content">
+                <lightning-spinner 
+                    alternative-text={spinnerText} 
+                    size={spinnerSize} 
+                    variant={spinnerVariant}>
+                </lightning-spinner>
+                <p class="loading-text">{spinnerText}</p>
+            </div>
+        </div>
+    </template>
+</template>

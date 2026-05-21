@@ -1,0 +1,9 @@
+<template>
+        <lightning-card class="slds-card    " title="Contact Card List">
+            <template for:each={contactList} for:item="item" for:index="i">
+                <lightning-card key={item.id} class="slds-card" >
+                    Id: {item.id} , Name: {item.name} , Email: {item.email}
+                </lightning-card>
+            </template>
+        </lightning-card>
+</template>

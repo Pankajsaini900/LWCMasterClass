@@ -1,0 +1,9 @@
+.even {
+    color: green;
+    font-weight: bold;
+}
+
+.odd {
+    color: blue;
+    font-style: italic;
+}

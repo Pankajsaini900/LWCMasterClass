@@ -1,0 +1,42 @@
+<template>
+    <div class="main-container slds-p-around_large slds-text-align_center" style="height: 100vh;">
+        <lightning-card title="🔮 Find Your Zodiac Match 🔮" class="slds-m-around_medium">
+            <div class="input-container">
+                <lightning-input
+                    label="👤 Your Name"
+                    type="text"
+                    value={userName}
+                    onchange={handleNameChange}
+                    class="slds-m-bottom_small">
+                </lightning-input>
+
+                <lightning-input
+                    label="🎂 Your Date of Birth"
+                    type="date"
+                    value={userBirthDate}
+                    onchange={handleDateChange}
+                    class="slds-m-bottom_medium">
+                </lightning-input>
+
+                <lightning-button
+                    label="✨ Reveal My Zodiac ✨"
+                    variant="brand"
+                    onclick={handleSubmit}
+                    class="slds-m-top_small">
+                </lightning-button>
+            </div>
+        </lightning-card>
+
+        <template lwc:if={resultReceived}>
+            <lightning-card title="🌟 Your Zodiac Profile 🌟" class="slds-m-top_large">
+                <div class="slds-p-around_medium animated-result">
+                    <p class="zodiac-emoji">{userProfile.emoji}</p>
+                    <h2 class="zodiac-sign">Hi {userName}! You're a <strong>{userProfile.sign}</strong> ♈</h2>
+                    <p class="zodiac-trait"><strong>Trait:</strong> {userProfile.trait}</p>
+                    <p class="zodiac-prediction"><strong>Prediction:</strong> {userProfile.prediction}</p>
+                    <p class="zodiac-superpower"><strong>Superpower:</strong> {userProfile.superpower}</p>
+                </div>
+            </lightning-card>
+        </template>
+    </div>
+</template>

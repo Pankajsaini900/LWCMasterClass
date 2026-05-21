@@ -1,0 +1,13 @@
+<template>
+    <lightning-card title="card">
+        <div class="Container slds-m-around_small" style="border: 2px dotted gray; padding:10px;">
+            <lightning-input label="Total Amount" name="bookingName" value={bookingName} onchange={handelFieldsValue}></lightning-input>
+            <lightning-input label="Total Amount" name="totalAmount" value={totalAmount} onchange={handelFieldsValue}></lightning-input>
+            <lightning-button 
+              variant="brand"
+              label="submit" 
+              onclick={handelClick} 
+            ></lightning-button>
+        </div>
+    </lightning-card>
+</template>

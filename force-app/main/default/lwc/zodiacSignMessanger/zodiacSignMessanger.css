@@ -1,0 +1,41 @@
+.main-container {
+    width: 100vh;
+    height: 100vh;
+    max-width: 600px;
+    margin: auto;
+    background-color: #feeafa;
+    border-radius: 10px;
+}
+
+.input-container {
+    padding: 1rem;
+}
+
+.zodiac-emoji {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.zodiac-sign {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #4b0082;
+    margin: 0.5rem 0;
+}
+
+.zodiac-trait,
+.zodiac-prediction,
+.zodiac-superpower {
+    margin-top: 0.7rem;
+    font-size: 1rem;
+    color: #333;
+}
+
+.animated-result {
+    animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; transform: scale(0.95); }
+    100% { opacity: 1; transform: scale(1); }
+}

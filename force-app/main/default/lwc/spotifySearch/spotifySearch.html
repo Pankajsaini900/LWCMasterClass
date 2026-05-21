@@ -1,0 +1,30 @@
+<template>
+    <lightning-card title="Spotify Track Search" icon-name="custom:custom19">
+        <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_2-of-3">
+                <lightning-input class="slds-m-left_small" type="text" label="Search Track" value={trackName}
+                    onchange={handleTrackNameChange} placeholder="Enter track name..."
+                    variant="label-hidden"></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-3">
+                <lightning-button label="Search" variant="brand" onclick={handleSearch}
+                    class="search-button"></lightning-button>
+            </div>
+        </div>
+        <div class="slds-card">
+            <template if:true={searchResults}>
+                <div class="slds-m-around_medium songInfo">
+                    <template for:each={searchResults} for:item="result">
+                        <div key={result.trackName} class="slds-m-around_medium slds-card slds-p-around_small songInfo">
+                            <img src={result.imageUrl} alt={result.trackName} style="width:100px; border-radius:8px;" />
+                            <p><b>{result.trackName}</b></p>
+                            <p>{result.artistName}</p>
+                            <p><i>{result.albumName}</i></p>
+                            <a href={result.spotifyUrl} target="_blank">🎵 Listen on Spotify</a>
+                        </div>
+                    </template>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

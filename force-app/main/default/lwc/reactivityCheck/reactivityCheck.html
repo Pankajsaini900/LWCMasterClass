@@ -1,0 +1,9 @@
+<template>
+    <lightning-card title="Check Reactivity">
+        <div class="slds-m-around_small">
+            <p class="slds-p-left_small">{userAddress}</p>
+            <lightning-button type="submit" onclick={handleChangeAddress} label="Check reactivity primitive"></lightning-button>
+        </div>
+        child reactivity value :<c-reactivity-within-child user-address={userAddress} mypersonal-details={mypersonalDetails}></c-reactivity-within-child>
+    </lightning-card>    
+ </template>

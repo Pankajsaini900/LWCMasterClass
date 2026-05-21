@@ -1,0 +1,18 @@
+<template>
+    <lightning-card title="Case Details (LDS)">
+        <div class="slds-p-around_small">
+            <template if:true={caseVar.data}>
+                <p><b>Case Number:</b> {caseNumber}</p>
+                <p><b>Origin:</b> {origin}</p>
+                <p><b>Type:</b> {type}</p>
+                <p><b>Status:</b> {status}</p>
+                <p><b>Priority:</b> {priority}</p>
+                <p><b>Subject:</b> {subject}</p>
+            </template>
+
+            <template if:true={caseVar.error}>
+                <p style="color:red;">Error loading record</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,11 @@
+.btns {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    background-color: bisque;
+    padding: 20px;
+}
+lightning-button {
+    background-color: rgba(219, 141, 127, 0.527);
+}

@@ -1,0 +1,171 @@
+<template>
+    <lightning-card title="Trailhead Profile Tracker" icon-name="standard:user">
+        <div class="slds-m-around_medium">
+
+            <!-- Search -->
+            <div class="slds-m-bottom_medium">
+                <lightning-input type="text" label="Enter Trailhead ID" placeholder="e.g. nisar799" value={trailheadId}
+                    onchange={handleInputChange}>
+                </lightning-input>
+                <lightning-button label="Fetch Profile" variant="brand" onclick={fetchData} disabled={isLoading}
+                    class="slds-m-top_small">
+                </lightning-button>
+            </div>
+
+            <!-- Loader -->
+            <template if:true={isLoading}>
+                <div class="slds-align_absolute-center slds-m-vertical_large">
+                    <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <!-- Profile Data -->
+            <template if:true={profileData}>
+
+                <!-- Header -->
+                <div class="slds-box slds-theme_shade slds-m-bottom_medium">
+                    <div class="slds-grid slds-gutters slds-wrap">
+                        <div class="slds-col">
+                            <h1 class="slds-text-heading_large">{profileData.name}</h1>
+                            <p class="slds-text-body_regular">{profileData.jobTitle}</p>
+                            <p class="slds-text-color_weak">{profileData.company}</p>
+                        </div>
+                        <div class="slds-col slds-no-flex">
+                            <template if:true={profileData.stats.rankImageUrl}>
+                                <img src={profileData.stats.rankImageUrl} alt="rank" style="height:60px;" />
+                                <p class="slds-text-align_center slds-text-body_small">{profileData.stats.rank}</p>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="slds-grid slds-gutters slds-wrap slds-m-bottom_medium">
+                    <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-4">
+                        <div class="slds-box slds-text-align_center">
+                            <p class="slds-text-heading_large" style="color:#0070d2">{profileData.stats.points}</p>
+                            <p class="slds-text-body_small">Points</p>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-4">
+                        <div class="slds-box slds-text-align_center">
+                            <p class="slds-text-heading_large" style="color:#0070d2">{profileData.stats.badges}</p>
+                            <p class="slds-text-body_small">Badges</p>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-4">
+                        <div class="slds-box slds-text-align_center">
+                            <p class="slds-text-heading_large" style="color:#0070d2">{profileData.stats.superbadges}</p>
+                            <p class="slds-text-body_small">Superbadges</p>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-4">
+                        <div class="slds-box slds-text-align_center">
+                            <p class="slds-text-heading_large" style="color:#0070d2">{profileData.stats.trails}</p>
+                            <p class="slds-text-body_small">Trails</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certifications -->
+                <div class="slds-box slds-m-bottom_medium">
+                    <h2 class="slds-text-heading_small slds-m-bottom_small">
+                        🏆 Certifications ({profileData.certifications.length})
+                    </h2>
+                    <template for:each={profileData.certifications} for:item="cert">
+                        <div key={cert.title}
+                            class="slds-media slds-media_center slds-m-bottom_small slds-border_bottom">
+                            <div class="slds-media__figure">
+                                <img src={cert.logoUrl} alt="cert" style="height:45px;width:45px;object-fit:contain;" />
+                            </div>
+                            <div class="slds-media__body">
+                                <p class="slds-text-body_regular"><strong>{cert.title}</strong></p>
+                                <p class="slds-text-body_small">📅 Completed: {cert.dateCompleted}</p>
+                                <p class="slds-text-body_small">🔔 Maintenance: {cert.maintenanceDueDate}</p>
+                                <span style={cert.statusStyle}>{cert.status}</span>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Superbadges -->
+                <div class="slds-box slds-m-bottom_medium">
+                    <h2 class="slds-text-heading_small slds-m-bottom_small">
+                        ⭐ Superbadges ({profileData.superbadges.length})
+                    </h2>
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <template for:each={profileData.superbadges} for:item="sb">
+                            <div key={sb.title}
+                                class="slds-col slds-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_small slds-text-align_center">
+                                <img src={sb.icon} alt={sb.title} style="height:60px;width:60px;" />
+                                <p class="slds-text-body_small slds-m-top_xx-small">{sb.title}</p>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Recent Badges -->
+                <div class="slds-box slds-m-bottom_medium">
+                    <h2 class="slds-text-heading_small slds-m-bottom_small">
+                        🎖️ Recent Badges ({profileData.recentBadges.length})
+                    </h2>
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <template for:each={profileData.recentBadges} for:item="badge">
+                            <div key={badge.title}
+                                class="slds-col slds-size_1-of-3 slds-large-size_1-of-6 slds-m-bottom_small slds-text-align_center">
+                                <img src={badge.icon} alt={badge.title} style="height:50px;width:50px;" />
+                                <p class="slds-text-body_small slds-m-top_xx-small" style="font-size:10px">{badge.title}
+                                </p>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Community Stats -->
+                <div class="slds-box slds-m-bottom_medium">
+                    <h2 class="slds-text-heading_small slds-m-bottom_small">🌐 Community</h2>
+                    <div class="slds-grid slds-wrap slds-gutters slds-text-align_center">
+                        <div class="slds-col slds-size_1-of-3">
+                            <p class="slds-text-heading_medium">{profileData.community.answers}</p>
+                            <p class="slds-text-body_small">Answers</p>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3">
+                            <p class="slds-text-heading_medium">{profileData.community.bestAnswers}</p>
+                            <p class="slds-text-body_small">Best Answers</p>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3">
+                            <p class="slds-text-heading_medium">{profileData.community.followers}</p>
+                            <p class="slds-text-body_small">Followers</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Community Tags -->
+                <template if:true={hasCommunityTags}>
+                    <div class="slds-box slds-m-bottom_medium">
+                        <h2 class="slds-text-heading_small slds-m-bottom_small">🏅 Community Tags</h2>
+                        <div class="slds-grid slds-wrap slds-gutters">
+                            <template for:each={profileData.communityTags} for:item="tag">
+                                <div key={tag.title}
+                                    class="slds-col slds-size_1-of-3 slds-text-align_center slds-m-bottom_small">
+                                    <img src={tag.imageUrl} alt={tag.title}
+                                        style="height:50px;width:50px;border-radius:50%;" />
+                                    <p class="slds-text-body_small">{tag.title}</p>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+
+            </template>
+
+            <!-- Error -->
+            <template if:true={error}>
+                <div class="slds-box slds-theme_error slds-m-top_medium">
+                    <p>{error}</p>
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

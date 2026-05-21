@@ -1,0 +1,84 @@
+<template>
+    <lightning-card title="Demo Form">
+        <lightning-card>
+            <lightning-record-form 
+                object-api-name="Account"
+                fields={fields}
+                columns="2"
+                onsuccess={handleSuccess}
+
+            ></lightning-record-form>
+        </lightning-card>
+        <template lwc:if={flag}>
+            <lightning-layout>
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <div class="custom-box slds-box slds-p-around_medium slds-text-align_center">
+                        <lightning-input type="text" value={firstName} name="firstName" placeholder="First Name"
+                            onchange={handleOnChangeValues}></lightning-input>
+                    </div>
+                </lightning-layout-item>
+    
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <div class="custom-box slds-box slds-p-around_medium slds-text-align_center">
+                        <lightning-input type="text" value={lastName} name="lastName" placeholder="Last Name"
+                            onchange={handleOnChangeValues}></lightning-input>
+                    </div>
+                </lightning-layout-item>
+            </lightning-layout>
+    
+            <lightning-layout>
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <div class="custom-box slds-box slds-p-around_medium slds-text-align_center">
+                        <lightning-input type="date" value={date} name="date" placeholder="Date"
+                            onchange={handleOnChangeValues}></lightning-input>
+                    </div>
+                </lightning-layout-item>
+    
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <div class="custom-box slds-box slds-p-around_medium slds-text-align_center">
+                        <lightning-input type="email" value={email} name="email" placeholder="Email"
+                            onchange={handleOnChangeValues}></lightning-input>
+                    </div>
+                </lightning-layout-item>
+            </lightning-layout>
+    
+            <lightning-layout>
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <div class="custom-box slds-box slds-p-around_medium slds-text-align_center">
+                        <lightning-combobox name="gender" label="Gender" value={gender} placeholder="Select Gender"
+                            options={genderOption} onchange={handleGenderChange}></lightning-combobox>
+                    </div>
+                </lightning-layout-item>
+    
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <div class="custom-box slds-box slds-p-around_medium slds-text-align_center">
+                        <lightning-input type="phone" value={telePhone} name="telePhone" placeholder="Phone"
+                            onchange={handleOnChangeValues}></lightning-input>
+                    </div>
+                </lightning-layout-item>
+            </lightning-layout>
+    
+            <lightning-layout>
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <div class="custom-box slds-box slds-p-around_medium slds-text-align_center">
+                        <lightning-dual-listbox name="languages" label="Select Languages" source-label="Available"
+                            selected-label="Selected" field-level-help="Select your preferred languages" options={options}
+                            onchange={handleLanguageChange}></lightning-dual-listbox>
+                    </div>
+                </lightning-layout-item>
+            </lightning-layout>
+    
+            <div class="custom-box slds-box slds-p-around_medium slds-text-align_center">
+                <lightning-input type="checkbox" label="Agree with us" name="termAndConditions" checked={termAndConditions}
+                    onchange={handleOnChangeValues}></lightning-input>
+            </div>
+    
+            <div class="custom-box slds-box slds-p-around_medium slds-text-align_center">
+                <lightning-button label="Submit" onclick={handleToShowData} disabled={btnDisableOrNot}></lightning-button>
+            </div>
+        </template>
+
+            <lightning-button onclick={handleAlertClick} label="Open Alert Modal">
+    </lightning-button>
+    </lightning-card>
+</template>

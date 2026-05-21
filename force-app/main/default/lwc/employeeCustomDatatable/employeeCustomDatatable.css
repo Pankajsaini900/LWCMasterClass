@@ -1,0 +1,40 @@
+.status-blue {
+    color: #1b4fd8;
+    border: 1.5px solid #1b4fd8;
+    background-color: #e8f1ff;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.status-grey {
+    color: #5f6368;
+    border: 1.5px solid #5f6368;
+    background-color: #f1f3f4;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.status-teal {
+    color: #006d5b;
+    border: 1.5px solid #006d5b;
+    background-color: #e0f2ef;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.status-green {
+    color: #2e844a;
+    border: 1.5px solid #2e844a;
+    background-color: #eaf5ee;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.status-red {
+    color: #ba0517;
+    border: 1.5px solid #ba0517;
+    background-color: #fdecea;
+    padding: 4px 10px;
+    border-radius: 20px;
+}

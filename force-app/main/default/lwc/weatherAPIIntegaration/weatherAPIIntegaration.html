@@ -1,0 +1,25 @@
+<template>
+    <div class="container">
+        <div class="weather-card">
+            <div class="searchBox">
+                <lightning-input type="text" label="Enter City" value={inputCityName}
+                    onchange={handleInputName}>
+                </lightning-input>
+                <lightning-button variant="brand" label="Get Weather" onclick={handleSubmitBtn}>
+                </lightning-button>
+            </div>
+            <template if:true={city}>
+                <div class="weather-info">
+                    <div class="left-section">
+                        <h1 class="city-name">{city}</h1>
+                        <h2 class="temperature">{temp}°C</h2>
+                        <p class="condition">{condition}</p>
+                    </div>
+                    <div class="right-section">
+                        <img src={icon} alt="Weather icon" />
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

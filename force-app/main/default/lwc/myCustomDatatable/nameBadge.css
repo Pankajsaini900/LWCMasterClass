@@ -1,0 +1,25 @@
+.wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.badge {
+    pointer-events: none;
+}
+
+.hover-text {
+    display: none;
+    position: absolute;
+    background: black;
+    color: white;
+    padding: 4px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    top: 120%;
+    left: 0;
+    z-index: 10;
+}
+
+.wrapper:hover .hover-text {
+    display: block;
+}

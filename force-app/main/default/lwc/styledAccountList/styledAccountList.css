@@ -1,0 +1,70 @@
+.account-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.icon {
+    margin-top: 6px;
+}
+
+.details {
+    flex: 1;
+}
+
+.title {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.desc {
+    font-size: 13px;
+    color: #555;
+}
+
+/* Industry-specific styles */
+.banking {
+    background-color: #e6f4ff;
+    border-left: 5px solid #0070d2;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    transition: all 0.2s ease-in-out;
+}
+
+.technology {
+    background-color: #f0fdf4;
+    border-left: 5px solid #2ecc71;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    transition: all 0.2s ease-in-out;
+}
+
+.healthcare {
+    background-color: #fff5f5;
+    border-left: 5px solid #e74c3c;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    transition: all 0.2s ease-in-out;
+}
+
+.other {
+    background-color: #f9f9f9;
+    border-left: 5px solid #95a5a6;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Hover effect */
+.banking:hover,
+.technology:hover,
+.healthcare:hover,
+.other:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}

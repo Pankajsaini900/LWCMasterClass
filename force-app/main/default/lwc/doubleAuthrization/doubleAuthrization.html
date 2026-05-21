@@ -1,0 +1,40 @@
+<template>
+    <div class="wrapper">
+        <lightning-card title="Double Authorization" icon-name="utility:lock">
+
+            <template if:true={getUserInfo}>
+                <div class="form-box slds-m-around_small">
+                    <lightning-input type="email" name="email" label="Email Address" onchange={handleInputChange}
+                        class="slds-m-bottom_small">
+                    </lightning-input>
+
+                    <lightning-input type="password" name="password" label="Password" onchange={handleInputChange}
+                        class="slds-m-bottom_medium">
+                    </lightning-input>
+
+                    <lightning-button variant="brand" label="Login" onclick={handleLogin} class="full-width">
+                    </lightning-button>
+                </div>
+            </template>
+
+            <template if:true={showOTP}>
+                <div class="form-box slds-m-around_small">
+                    <p class="otp-text">Enter the OTP sent to your email</p>
+
+                    <lightning-input type="text" name="otp" label="OTP" onchange={handleInputChange}
+                        class="slds-m-bottom_medium">
+                    </lightning-input>
+
+                    <lightning-button variant="brand" label="Verify OTP" onclick={verifyOTP} class="full-width">
+                    </lightning-button>
+                </div>
+            </template>
+
+            <template if:true={hasPermission}>
+                <lightning-datatable key-field="Id" data={Accounts} columns={columns}>
+                </lightning-datatable>
+            </template>
+
+        </lightning-card>
+    </div>
+</template>

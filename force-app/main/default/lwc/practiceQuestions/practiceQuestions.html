@@ -1,0 +1,27 @@
+<template>
+    <lightning-card class="slds-card" title="Upper Case Converter">
+        <lightning-input class="slds-p-around_small" type="text" name="userInput" onchange={handelupperCaseConverter} label="Enter Text"></lightning-input>
+        <div class="slds-p-around_small">Name in UpperCase : { userInputToUpperCase}</div>
+    </lightning-card>
+
+    <lightning-card class="slds-card" title="Count length of your string">
+        <lightning-input class="slds-p-around_small" type="text" name="UserInput" label="Enter Text" onchange={handelLengthCounter}></lightning-input>
+        <div class="slds-p-around_small">The number of length of your string is : {lengthOfuserInputString}</div>
+    </lightning-card>
+
+    <lightning-card class="slds-card" title="Input number is odd or even">
+        <lightning-input class="slds-p-around_small" type="number" name="UserNumber" label="Enter number" onchange={handelnumberOddOrEven}></lightning-input>
+        <div class="slds-p-around_small">This number is :- {numberOddOrEve}</div>
+    </lightning-card>
+
+    <lightning-card class="slds-card" title="Total amount counter">
+        <lightning-input class="slds-p-around_small" type="number" name="inputedQuantity" label="Enter quantity " onchange={handeleTotalAmountCounter}></lightning-input>
+        <lightning-input class="slds-p-around_small" type="number" name="inputedPrice" label="Enter price" onchange={handeleTotalAmountCounter}></lightning-input>
+        <div class="slds-p-around_small">Total Amount is : {inputedQuantity} * </div>        
+    </lightning-card>
+
+    <lightning-card class="slds-card" title="Age Counter">
+        
+    </lightning-card>
+
+</template>
